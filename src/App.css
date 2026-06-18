@@ -74,3 +74,29 @@
 .room button:active{
   transform: scale(0.97);
 }
+
+/* sign out  */
+.signout {
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  z-index: 1000;
+}
+
+.signout button {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  color: #2f5d3f; /* soft nature green */
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.signout button:hover {
+  background: #2f5d3f;
+  color: #ffffff;
+  transform: translateY(-1px);
+}

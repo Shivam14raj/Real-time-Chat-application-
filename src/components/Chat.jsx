@@ -1,17 +1,31 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./Chat.css";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore"; // addDoc adds a document to a collection
+import { addDoc, collection, serverTimestamp, onSnapshot, query, where, orderBy } from "firebase/firestore"; // addDoc adds a document to a collection
 import { db, auth } from "../config/firebase.js";
 
 const Chat = (props) => {
   const { room } = props;
   const [newMessage, setNewMessage] = useState("");
+  const [messages, setMessages] = useState([]); 
 
   const messageRef = collection(db, "messages");
 
+  useEffect(()=>{
+    const queryMessages = query(messageRef, where("room", "==", room), orderBy("createdAt")); 
+     const unsuscribe =  onSnapshot(queryMessages, (snapshot)=>{
+       let messages = []; 
+       snapshot.forEach((doc)=>{
+         messages.push({...doc.data(), id: doc.id});  
+       }); 
+        setMessages(messages); 
+     });  
+
+     return ()=> unsuscribe(); // clean up function 
+  }, [])
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // console.log(newMessage);
+    // console.log(newMessage);  
     if (!newMessage.trim()) return;
 
     if (!auth.currentUser) {
@@ -33,6 +47,15 @@ const Chat = (props) => {
 
   return (
     <div className="chat-app">
+      <div className="header">Welcome to: {room.toUpperCase()}</div>
+      <div className="messages">
+        {messages.map((message)=> 
+          <div className="message" key={message.id}> 
+             <span className="user"> {message.user}: </span>
+             {message.text}
+           </div>
+        )}
+       </div>
       <form action="" className="newMesssageForm" onSubmit={handleSubmit}>
         <input
           type="text"
