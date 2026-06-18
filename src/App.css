@@ -1,0 +1,76 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.room{
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #6060f6, #8f8cff);
+}
+
+/* Card look */
+.room > label,
+.room > input,
+.room > button{
+  background: white;
+}
+
+.room label{
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  background: transparent;
+  color: #fff;
+}
+
+/* Input */
+.room input{
+  padding: 15px 18px;
+  width: 280px;
+  border-radius: 12px;
+  border: 2px solid #ddd;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.room input::placeholder{
+  color: #aaa;
+}
+
+.room input:focus{
+  border-color: #6060f6;
+  box-shadow: 0 0 0 4px rgba(96, 96, 246, 0.2);
+}
+
+/* Button */
+.room button{
+  margin-top: 10px;
+  width: 220px;
+  padding: 18px;
+  border-radius: 12px;
+  border: none;
+  font-size: 19px;
+  font-weight: 600;
+  background: #6060f6;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover & Active */
+.room button:hover{
+  background: #4b4be0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(96, 96, 246, 0.4);
+}
+
+.room button:active{
+  transform: scale(0.97);
+}
